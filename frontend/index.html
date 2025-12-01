@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SRM - Smart Recruiter Mailer</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Ambient Glow -->
+    <div class="glow-blob glow-violet"></div>
+    <div class="glow-blob glow-cyan"></div>
+
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="logo">
+                <div class="logo-icon">S</div>
+                <div>
+                    <h1>Smart Recruiter Mailer</h1>
+                    <p>AI-powered personalized outreach</p>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main">
+            <!-- Step Indicator -->
+            <div class="steps">
+                <div class="step active" data-step="1">
+                    <div class="step-number">1</div>
+                    <span>Upload CSV</span>
+                </div>
+                <div class="step-line"></div>
+                <div class="step" data-step="2">
+                    <div class="step-number">2</div>
+                    <span>Upload Resume</span>
+                </div>
+                <div class="step-line"></div>
+                <div class="step" data-step="3">
+                    <div class="step-number">3</div>
+                    <span>Generate & Send</span>
+                </div>
+            </div>
+
+            <!-- Step 1: Upload CSV -->
+            <section class="card step-content active" id="step1">
+                <h2>Upload Recruiter Contacts</h2>
+                <p class="subtitle">Upload a CSV file with recruiter information</p>
+
+                <div class="upload-zone" id="csvDropZone">
+                    <div class="upload-icon">📄</div>
+                    <p class="upload-title">Drop your CSV file here</p>
+                    <p class="upload-desc">or click to browse</p>
+                    <input type="file" id="csvInput" accept=".csv" hidden>
+                </div>
+
+                <div class="file-info" id="csvInfo" style="display: none;">
+                    <span class="file-name" id="csvFileName"></span>
+                    <button class="btn-remove" onclick="removeCSV()">✕</button>
+                </div>
+
+                <div class="format-hint">
+                    <p>Required CSV format:</p>
+                    <code>name,email,company,role</code>
+                </div>
+
+                <button class="btn-primary" id="btnStep1Next" disabled onclick="goToStep(2)">
+                    Continue →
+                </button>
+            </section>
+
+            <!-- Step 2: Upload Resume -->
+            <section class="card step-content" id="step2">
+                <h2>Upload Your Resume</h2>
+                <p class="subtitle">We'll extract your skills for personalized emails</p>
+
+                <div class="success-banner" id="csvSuccess">
+                    ✓ <span id="csvCount">0</span> contacts imported successfully
+                </div>
+
+                <div class="upload-zone" id="resumeDropZone">
+                    <div class="upload-icon">📝</div>
+                    <p class="upload-title">Drop your resume PDF here</p>
+                    <p class="upload-desc">or click to browse</p>
+                    <input type="file" id="resumeInput" accept=".pdf" hidden>
+                </div>
+
+                <div class="file-info" id="resumeInfo" style="display: none;">
+                    <span class="file-name" id="resumeFileName"></span>
+                    <button class="btn-remove" onclick="removeResume()">✕</button>
+                </div>
+
+                <div class="btn-group">
+                    <button class="btn-secondary" onclick="goToStep(1)">← Back</button>
+                    <button class="btn-primary" id="btnStep2Next" disabled onclick="goToStep(3)">
+                        Continue →
+                    </button>
+                </div>
+            </section>
+
+            <!-- Step 3: Generate & Send -->
+            <section class="card step-content" id="step3">
+                <h2>Generate & Send Emails</h2>
+                <p class="subtitle">Review and send personalized emails to all recruiters</p>
+
+                <!-- Resume Summary -->
+                <div class="resume-summary" id="resumeSummary">
+                    <h3>Resume Summary</h3>
+                    <p id="summaryText">Loading...</p>
+                    <div class="skills-tags" id="skillsTags"></div>
+                </div>
+
+                <!-- Stats -->
+                <div class="stats-grid">
+                    <div class="stat-box">
+                        <span class="stat-value" id="recipientCount">0</span>
+                        <span class="stat-label">Recipients</span>
+                    </div>
+                    <div class="stat-box">
+                        <span class="stat-value" id="skillsCount">0</span>
+                        <span class="stat-label">Skills</span>
+                    </div>
+                </div>
+
+                <!-- Action Buttons -->
+                <div class="btn-group">
+                    <button class="btn-secondary" onclick="goToStep(2)">← Back</button>
+                    <button class="btn-primary btn-generate" id="btnGenerate" onclick="generateEmails()">
+                        ✨ Generate Emails
+                    </button>
+                </div>
+
+                <!-- Email Previews -->
+                <div class="email-previews" id="emailPreviews" style="display: none;">
+                    <h3>Generated Emails <span id="emailCount"></span></h3>
+                    <div class="emails-list" id="emailsList"></div>
+                    
+                    <button class="btn-send" id="btnSend" onclick="sendEmails()">
+                        🚀 Send All Emails
+                    </button>
+                </div>
+
+                <!-- Progress -->
+                <div class="progress-section" id="progressSection" style="display: none;">
+                    <div class="progress-bar">
+                        <div class="progress-fill" id="progressFill"></div>
+                    </div>
+                    <p class="progress-text" id="progressText">Generating emails...</p>
+                </div>
+
+                <!-- Results -->
+                <div class="results-section" id="resultsSection" style="display: none;">
+                    <div class="result-success">
+                        <div class="result-icon">✓</div>
+                        <h3>Emails Sent Successfully!</h3>
+                        <p><span id="sentCount">0</span> emails delivered</p>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
