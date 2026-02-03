@@ -21,15 +21,23 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
+from fastapi.staticfiles import StaticFiles
+from fastapi.responses import FileResponse
+from pathlib import Path
+
+# ... (imports remain)
+
 # Include routers
 app.include_router(auth.router, prefix="/api/auth", tags=["auth"])
 app.include_router(campaigns.router, prefix="/api/campaigns", tags=["campaigns"])
 
+# Mount static files
+static_dir = Path(__file__).parent / "static"
+app.mount("/static", StaticFiles(directory=static_dir), name="static")
 
 @app.get("/")
 async def root():
-    return {"message": "Smart Recruiter Mailer API", "version": "0.1.0"}
-
+    return FileResponse(static_dir / "index.html")
 
 @app.get("/health")
 async def health_check():
